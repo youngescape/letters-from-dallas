@@ -24,6 +24,20 @@ const { Content } = await render(letter);
 const chronological = await getLettersOldestFirst();
 const { previous, next } = letterNeighbors(chronological, letter.data.slug);
 const publishedTime = parseLetterDate(letter.data.date).toISOString();
+
+const relatedFiction: Record<string, { prefix: string; linkText: string }> = {
+  "letter-to-andrew-god-and-afterlife": {
+    prefix:
+      "After we lost our dog Flynn, I wrote a short story exploring this same hope of reunion through a grandmother, a grieving grandchild, and a dog waiting at the door: ",
+    linkText: "Nothing That Matters Is Lost",
+  },
+  "letter-to-andrew-the-father-who-runs": {
+    prefix:
+      "That same picture of a welcome running out to meet you while you're still a long way off is at the heart of my short story, ",
+    linkText: "Nothing That Matters Is Lost",
+  },
+};
+const relatedNote = relatedFiction[letter.data.slug];
 ---
 
 <Base
@@ -50,6 +64,14 @@ const publishedTime = parseLetterDate(letter.data.date).toISOString();
           <Content />
         </div>
         <p class="letter-note">{letter.data.footerNote}</p>
+        {
+          relatedNote && (
+            <p class="letter-related">
+              <strong>Related fiction:</strong> {relatedNote.prefix}
+              <a href="https://nothingthatmattersislost.com/">{relatedNote.linkText}</a>.
+            </p>
+          )
+        }
         <hr class="letter-rule letter-rule-end" />
         <LetterNav previous={previous} next={next} />
       </article>
